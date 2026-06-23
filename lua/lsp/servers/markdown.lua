@@ -1,0 +1,5 @@
+return {
+  marksman = {
+    filetypes = { 'markdown' },
+  },
+}
