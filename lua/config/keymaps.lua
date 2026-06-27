@@ -52,6 +52,9 @@ local keymaps = {
   { 'n', '<leader>mv', '<cmd>Markview toggle<CR>', { desc = '[M]arkdown [V]iew toggle' } },
   { 'n', '<leader>ms', '<cmd>Markview splitToggle<CR>', { desc = '[M]arkdown [S]plitview toggle' } },
   { 'n', '<leader>mh', '<cmd>Markview hybridToggle<CR>', { desc = '[M]arkdown [H]ybrid toggle' } },
+  { 'n', '<leader>mb', '<cmd>MarkdownPreview<CR>', { desc = '[M]arkdown [B]rowser preview (Mermaid)' } },
+  { 'n', '<leader>mB', '<cmd>MarkdownPreviewStop<CR>', { desc = '[M]arkdown stop [B]rowser preview' } },
+  { 'n', '<leader>mr', '<cmd>MarkdownPreviewRefresh<CR>', { desc = '[M]arkdown [R]efresh browser preview' } },
 }
 
 for _, map in ipairs(keymaps) do

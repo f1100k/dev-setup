@@ -1,5 +1,7 @@
 vim.pack.add {
   gh 'OXY2DEV/markview.nvim',
+  gh 'selimacerbas/live-server.nvim',
+  gh 'selimacerbas/markdown-preview.nvim',
 }
 
 require('markview').setup {
@@ -17,6 +19,13 @@ require('markview').setup {
 
     filetypes = { 'markdown' },
   },
+}
+
+require('markdown_preview').setup {
+  default_theme = 'dark',
+  auto_refresh = true,
+  scroll_sync = true,
+  open_browser = true,
 }
 
 -- markview conceals long URLs (showing only the label + icon), so `nowrap`

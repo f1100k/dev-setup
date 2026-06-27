@@ -1,14 +1,14 @@
 local format_on_save_filetypes = {
-  java = true,
-  javascript = true,
-  javascriptreact = true,
-  typescript = true,
-  typescriptreact = true,
+  java = false,
+  javascript = false,
+  javascriptreact = false,
+  typescript = false,
+  typescriptreact = false,
   json = true,
   jsonc = true,
   css = true,
   html = true,
-  markdown = true,
+  markdown = false,
 }
 
 vim.pack.add { gh 'stevearc/conform.nvim' }

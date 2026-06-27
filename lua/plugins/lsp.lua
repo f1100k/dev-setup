@@ -87,6 +87,34 @@ vim.api.nvim_create_autocmd('LspAttach', {
       end, { buffer = buf, desc = 'LSP: ' .. desc })
     end
 
+    local peek_opts = {
+      auto_confirm = false,
+      layout = { preset = 'ivy_split' },
+      main = { current = true },
+      jump = { tagstack = true, reuse_win = true },
+      ---@param picker snacks.Picker
+      on_show = function(picker)
+        if picker:list_count() > 0 then
+          picker.list:select(1)
+          picker:show_preview()
+        end
+      end,
+    }
+
+    local function peek_map(keys, method, picker, desc)
+      vim.keymap.set('n', keys, function()
+        local clients = vim.lsp.get_clients { bufnr = buf, method = method }
+        if #clients == 0 then
+          vim.notify(
+            ('Nenhum LSP suporta %s neste buffer. Aguarde a indexação ou verifique :LspInfo'):format(desc),
+            vim.log.levels.WARN
+          )
+          return
+        end
+        picker(peek_opts)
+      end, { buffer = buf, desc = 'LSP: ' .. desc })
+    end
+
     snacks_map('grr', 'textDocument/references', function()
       Snacks.picker.lsp_references()
     end, '[G]oto [R]eferences')
@@ -105,6 +133,11 @@ vim.api.nvim_create_autocmd('LspAttach', {
     snacks_map('grt', 'textDocument/typeDefinition', function()
       Snacks.picker.lsp_type_definitions()
     end, '[G]oto [T]ype Definition')
+
+    peek_map('gpd', 'textDocument/definition', Snacks.picker.lsp_definitions, '[P]eek [D]efinition')
+    peek_map('gpr', 'textDocument/references', Snacks.picker.lsp_references, '[P]eek [R]eferences')
+    peek_map('gpi', 'textDocument/implementation', Snacks.picker.lsp_implementations, '[P]eek [I]mplementation')
+    peek_map('gpt', 'textDocument/typeDefinition', Snacks.picker.lsp_type_definitions, '[P]eek [T]ype Definition')
 
     vim.keymap.set('n', 'gO', function()
       Snacks.picker.lsp_symbols()

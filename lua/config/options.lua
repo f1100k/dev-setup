@@ -15,6 +15,7 @@ option.smartcase = true
 option.timeoutlen = 300
 option.splitright = true
 option.splitbelow = true
+option.splitkeep = 'screen'
 option.inccommand = 'split'
 option.cursorline = true
 option.confirm = true

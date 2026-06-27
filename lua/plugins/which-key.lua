@@ -14,5 +14,6 @@ require('which-key').setup {
     { '<leader>m', group = '[M]arkdown', mode = { 'n' } },
     { '<leader>t', group = '[T]oggle' },
     { 'gr', group = 'LSP Actions', mode = { 'n' } },
+    { 'gp', group = 'LSP Peek', mode = { 'n' } },
   },
 }
